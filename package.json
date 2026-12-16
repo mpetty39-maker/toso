@@ -1,0 +1,9 @@
+{
+  "name": "toso-online",
+  "version": "1.0.0",
+  "description": "Toso: two-player online card game (Mike Petty Games)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

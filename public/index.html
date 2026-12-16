@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9efe9,#101814);--table:light-dark(#2b5e4c,#1b3b30);--panel:light-dark(#ffffff,#1c2622);--ink:light-dark(#18211d,#e6eee9);--mute:light-dark(#5c6b64,#9fb0a8);--line:light-dark(#d3ddd7,#2f3d37);--acc:#f0a52b;--p0:#2f7fd8;--p1:#d8572f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px}
+input{font-size:16px}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,.click:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1a1300;font-weight:800}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--table);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{margin:0;font-size:30px;line-height:1.05;font-weight:800;margin-right:auto}
+header .who{font-size:14px;opacity:.9}
+header button{background:#fff;color:#18211d;border-color:#fff;min-height:36px}
+.net{font-size:13px;padding:2px 10px;border-radius:20px;background:rgba(255,255,255,.15)}
+.net.off{background:#b33;}
+
+/* lobby */
+.lobby{max-width:560px;margin:28px auto;padding:0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:22px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:14px;color:var(--mute)}
+.rowf{display:flex;gap:8px;flex-wrap:wrap}.rowf>*{flex:1 1 160px}
+.err{color:#c0392b;font-weight:700;min-height:1.4em}
+.code{font-size:44px;font-weight:800;letter-spacing:.12em;text-align:center;margin:6px 0}
+.link{display:flex;gap:8px}.link input{flex:1}
+
+/* game */
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:16px;max-width:1300px;margin:0 auto}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.status{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;padding:10px 14px;font-weight:600}
+.status.mine{border-left-color:var(--p0);box-shadow:0 0 0 2px var(--p0)}
+.status small{display:block;font-weight:400;color:var(--mute)}
+.warn{background:#fde2e0;color:#7a1d12;border-radius:10px;padding:8px 14px;margin-top:8px;font-weight:700}
+.final{background:#fff3dc;color:#5a3a00;border-radius:10px;padding:8px 14px;margin-top:8px;font-weight:700}
+.over{background:var(--table);color:#fff;border-radius:12px;padding:14px 16px;margin-top:8px}
+.over b{font-size:22px}.over button{margin-top:10px}
+.seat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.seat.active{box-shadow:0 0 0 3px var(--acc)}
+.seathead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.seathead h2{margin:0;font-size:19px}
+.dot1{width:12px;height:12px;border-radius:50%;display:inline-block}
+.score{font-weight:800;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin-top:8px}
+.lbl{font-size:13px;color:var(--mute);width:48px;flex:none;align-self:center}
+.click{cursor:pointer;border-radius:8px;transition:transform .12s}
+.click:hover{transform:translateY(-3px)}
+.selc{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.hcard{position:relative;display:inline-block}
+.hcard .as{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:#222;color:#fff;font-size:10px;padding:0 5px;border-radius:6px;white-space:nowrap}
+.mid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:12px;background:var(--table);border-radius:14px;padding:16px}
+.village{display:grid;grid-template-columns:repeat(4,var(--cs));gap:5px;--cs:clamp(58px,13vw,86px)}
+.cell{width:var(--cs);height:var(--cs);border-radius:8px;border:2px dashed rgba(255,255,255,.22);position:relative;display:grid;place-items:center}
+.cell svg{width:100%;height:100%}
+.cell.legal{border-color:var(--acc);background:rgba(240,165,43,.15);cursor:pointer}
+.cell .ghost{position:absolute;inset:0;opacity:0}
+.cell.legal:hover .ghost{opacity:.6}
+.cell.last{box-shadow:0 0 0 3px #fff}
+.pile{display:flex;flex-direction:column;gap:10px;color:#fff}
+.pile .ttl{font-size:13px;opacity:.8}
+.pile .fu{display:flex;gap:6px}
+.drawable{outline:3px dashed var(--acc);outline-offset:3px;border-radius:8px;cursor:pointer;display:inline-block}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;min-height:44px}
+.actions .hint{color:var(--mute);font-size:14px}
+aside .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+aside h3{margin:0 0 8px;font-size:16px}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:4px;border-bottom:1px solid var(--line);text-align:center}
+td:nth-child(2),th:nth-child(2){text-align:left}
+.own0{color:var(--p0);font-weight:800}.own1{color:var(--p1);font-weight:800}
+#log{max-height:340px;overflow-y:auto;font-size:13px;margin:0;padding-left:18px}
+#log li{margin-bottom:3px}#log li.turn{list-style:none;margin-left:-18px;font-weight:800;margin-top:6px}
+.trk{display:grid;grid-template-columns:16px repeat(10,minmax(0,1fr));gap:3px}
+.tcol{display:flex;flex-direction:column;gap:2px}
+.thd{height:26px;display:grid;place-items:center}
+.tc{height:14px;background:var(--bg);border-radius:3px;display:flex;justify-content:center;align-items:center;gap:1px;font-size:10px;color:var(--mute)}
+.tnum .tc{background:none}
+.m{width:9px;height:9px;border-radius:50%;flex:none}.m0{background:var(--p0)}.m1{background:var(--p1)}
+.stk{position:relative;width:14px;height:12px}.stk .m{position:absolute;width:10px;height:10px}.stk .m:first-child{left:0;top:2px}.stk .m:last-child{left:4px;top:0;box-shadow:0 0 0 1.5px var(--panel)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:9}
+</style>
+</head>
+<body>
+<header>
+  <h1>Toso</h1>
+  <span class="who" id="who"></span>
+  <span class="net" id="net">Connecting…</span>
+  <button id="leave" hidden>Leave game</button>
+</header>
+
+<section class="lobby" id="lobby" hidden>
+  <div class="card">
+    <h2>Play Toso online</h2>
+    <div class="field"><label for="name">Your name</label><input id="name" maxlength="16" autocomplete="nickname" placeholder="e.g. Mike"></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="card">
+    <h2>Start a new game</h2>
+    <div class="field"><label for="first">Who goes first?</label>
+      <select id="first"><option value="random">Random</option><option value="me">Me</option><option value="them">My opponent</option></select></div>
+    <button class="pri" id="create">Create game</button>
+  </div>
+  <div class="card">
+    <h2>Join a game</h2>
+    <div class="rowf"><input id="joincode" maxlength="4" placeholder="Game code" autocapitalize="characters" style="text-transform:uppercase"><button class="pri" id="join">Join</button></div>
+  </div>
+</section>
+
+<section class="lobby" id="waiting" hidden>
+  <div class="card" style="text-align:center">
+    <h2>Waiting for your opponent</h2>
+    <p>Send them this code or link. The game starts as soon as they join.</p>
+    <div class="code" id="wcode"></div>
+    <div class="link"><input id="wlink" readonly><button id="copy">Copy link</button></div>
+  </div>
+</section>
+
+<main id="game" hidden>
+  <section>
+    <div id="status" class="status"></div>
+    <div id="seatOpp"></div>
+    <div class="mid">
+      <div id="village" class="village" aria-label="Village"></div>
+      <div id="pile" class="pile"></div>
+    </div>
+    <div id="actions" class="actions"></div>
+    <div id="seatMe"></div>
+  </section>
+  <aside>
+    <div class="box"><h3>Dominance track</h3><div id="track" class="trk"></div>
+      <p class="note">Each column counts that color or shape in each House. The higher marker has dominance. On a tie, the newcomer goes under, so the marker on top keeps dominance.</p></div>
+    <div class="box"><h3>Dominance</h3><div id="tokens"></div>
+      <p class="note">Value = the highest-scoring connected set in the Village right now.</p></div>
+    <div class="box"><h3>Game log</h3><ol id="log"></ol></div>
+  </aside>
+</main>
+
+<script src="engine.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
